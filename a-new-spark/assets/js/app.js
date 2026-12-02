@@ -35,6 +35,8 @@
 
   const els = {
     header: $('#siteHeader'),
+    progress: $('#pageProgress'),
+    embers: $('#heroEmbers'),
     home: $('#homeView'), couple: $('#coupleView'), notFound: $('#notFoundView'),
     hero: $('#hero'), heroImage: $('#heroImage'),
     gallerySummary: $('#gallerySummary'),
@@ -109,6 +111,13 @@
     const n = state.photos.length, c = state.couples.length;
     els.menuCountAll.textContent = n ? `(${n})` : '';
     els.menuCountCouples.textContent = c ? `(${c})` : '';
+    // Hero stats + gallery section index, filled from the data (never hard-coded).
+    const stats = $$('.hero__foot-item');
+    if (stats[0]) stats[0].innerHTML = `<i></i>${plural(n, 'photograph')}`;
+    if (stats[1]) stats[1].innerHTML = `<i></i>${plural(c, 'couple')}`;
+    const idx = $('#galleryIndex'); if (idx) idx.textContent = String(n).padStart(2, '0');
+    const gTitle = $('#galleryTitle');
+    if (gTitle) gTitle.dataset.count = String(n);
   }
 
   function namesFor(p) {
@@ -343,7 +352,9 @@
       const name = document.createElement('div'); name.className = 'couple-card__name'; name.textContent = c.names;
       const count = document.createElement('div'); count.className = 'couple-card__count'; count.textContent = plural(n, 'photo');
       body.append(name, count);
-      a.append(grad, body);
+      const num = document.createElement('span'); num.className = 'couple-card__index'; num.setAttribute('aria-hidden', 'true');
+      num.textContent = String(i + 1).padStart(2, '0');
+      a.append(grad, body, num);
       grid.appendChild(a);
     });
     els.couplesGrid.replaceChildren(grid);
@@ -538,6 +549,8 @@
     els.lbCaption.textContent = alt;
     els.lbDownload.href = p.file;
     els.lbDownload.setAttribute('download', `A-New-Spark-${basename(p.file)}.jpg`);
+    const bar = $('#lbBar');
+    if (bar) bar.style.width = `${((index + 1) / items.length) * 100}%`;
     els.lbChips.replaceChildren(...p.couples.map(id => {
       const c = state.byId.get(id);
       if (!c) return document.createDocumentFragment();
@@ -694,7 +707,100 @@
     bindLightbox();
     bindQuotes();
     bindShare();
-    $$('.features__grid, .section-head, .evening__grid, .cta__inner').forEach(el => { el.classList.add('reveal'); observeReveals(el); });
+    initProgress();
+    initEmbers();
+    initTilt();
+    initParallax();
+    document.documentElement.classList.add('js');
+    playHero();
+    // The features are marked .reveal in the markup; the other blocks get it here.
+    $$('.section-head, .evening__grid').forEach(el => { el.classList.add('reveal'); observeReveals(el); });
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Motion & micro-interactions                                        */
+  /* ------------------------------------------------------------------ */
+
+  const motionOK = () => !state.reduceMotion;
+
+  // Hero: embers rising from the flame band, plus the staggered entrance.
+  function initEmbers() {
+    if (!els.embers || !motionOK()) return;
+    const total = window.matchMedia && window.matchMedia('(max-width: 640px)').matches ? 14 : 26;
+    for (let i = 0; i < total; i++) {
+      const e = document.createElement('span');
+      e.className = 'ember';
+      const size = 2 + Math.random() * 4;
+      e.style.width = e.style.height = `${size}px`;
+      e.style.left = `${Math.random() * 100}%`;
+      e.style.setProperty('--drift', `${(Math.random() - 0.5) * 140}px`);
+      e.style.animationDuration = `${9 + Math.random() * 12}s`;
+      e.style.animationDelay = `${-Math.random() * 14}s`;
+      els.embers.appendChild(e);
+    }
+  }
+
+  function playHero() {
+    const hero = els.hero;
+    if (!hero || !motionOK()) return;
+    // Arms the hidden-then-reveal styles only now, so no-JS and reduced-motion users always see the copy.
+    document.documentElement.classList.add('js-anim');
+    // The HTML is painted first; two frames later the entrance choreography is switched on.
+    requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('is-hero-in')));
+  }
+
+  // Thin gold progress bar tied to how far the page has been read.
+  function initProgress() {
+    if (!els.progress) return;
+    let raf = null;
+    const paint = () => {
+      raf = null;
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - window.innerHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      els.progress.style.transform = `scaleX(${p})`;
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(paint); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    paint();
+  }
+
+  // Pointer-tracked tilt + sheen for couple cards and the evening photo.
+  function initTilt() {
+    if (!motionOK() || !window.matchMedia) return;
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    const MAX = 7;
+    document.addEventListener('pointermove', e => {
+      const card = e.target.closest && e.target.closest('.couple-card, .tilt');
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      card.style.setProperty('--ry', `${(px * MAX).toFixed(2)}deg`);
+      card.style.setProperty('--rx', `${(-py * MAX).toFixed(2)}deg`);
+    }, { passive: true });
+    const reset = e => {
+      const card = e.target.closest && e.target.closest('.couple-card, .tilt');
+      if (!card) return;
+      card.style.setProperty('--ry', '0deg');
+      card.style.setProperty('--rx', '0deg');
+    };
+    document.addEventListener('pointerout', reset, { passive: true });
+  }
+
+  // Gentle parallax on the hero photograph while the hero is in view.
+  function initParallax() {
+    if (!motionOK() || !els.heroImage) return;
+    let raf = null;
+    const paint = () => {
+      raf = null;
+      const y = window.scrollY;
+      if (y > window.innerHeight * 1.2) return;
+      // Inline transform overrides the CSS breathe animation, so it has to carry the zoom too.
+      els.heroImage.style.transform = `translate3d(0, ${(y * 0.1).toFixed(1)}px, 0) scale(1.06)`;
+    };
+    window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
   }
 
   /* ------------------------------------------------------------------ */

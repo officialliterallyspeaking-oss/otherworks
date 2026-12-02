@@ -4,7 +4,22 @@ A mobile-first photo gallery for **A New Spark**, the couples dinner held on **2
 
 Everything in this folder is a plain static website: no databases, no accounts, no build step. It can be hosted for free on Netlify, Vercel or GitHub Pages.
 
-The home page has, in order: the hero, a four-item feature strip, **The Couples** (search field + a row of couple cards — they swipe sideways on a phone), **All Photos** (every photo, 24 at a time with a *Load more* button), **The Evening**, a contact band and the footer. Links to `#/all` and `#/couples` still work; they now scroll to those sections.
+The home page has, in order: the hero, a scrolling date ribbon, a four-card feature grid, **The Couples** (search field + a row of couple cards — they swipe sideways on a phone), **All Photos** (every photo, 24 at a time with a *Load more* button), **The Evening**, a contact band and the footer. Links to `#/all` and `#/couples` still work; they scroll to those sections.
+
+### Look and feel
+
+The design is called **"Ember Editorial"**: a magazine-style layout over dark cinematic photography, built from these ideas.
+
+| Idea | Where you see it |
+| --- | --- |
+| Editorial / magazine layout | Indexed sections, hairline rules, italic serif accents, numbered couple cards |
+| Aurora + mesh gradients | Slowly drifting wine-and-gold light behind the hero, evening band and couple pages |
+| Liquid glass (glassmorphism) | The header bar when you scroll, the quote card, the lightbox, mobile menu |
+| Bento grid | The four feature cards, and the evening photo mosaic |
+| Motion-first micro-interactions | Masked hero headline, rising embers, tilt-and-sheen couple cards, gold scroll-progress line, hover shine on buttons, photo zoom in the lightbox |
+| Kinetic typography | The endless date ribbon under the hero |
+
+Motion is decorative only: everything works with CSS animations switched off, and **`prefers-reduced-motion`** disables the embers, drifting gradients, tilt and reveals. The palette stays the wine / gold / cream set from the brief, with Playfair Display, Allura and Inter.
 
 ```
 a-new-spark/

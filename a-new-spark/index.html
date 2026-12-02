@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>A New Spark · Couples Dinner 2026 · Photo Gallery</title>
   <meta name="description" content="Photos from A New Spark, a couples dinner held on 28 November 2026 at RCCG City of Grace Youth Church, Lokongoma, Lokoja. Find your couple and relive the evening.">
-  <meta name="theme-color" content="#2a0b12">
+  <meta name="theme-color" content="#1b0a0f">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 
@@ -29,6 +29,8 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="page-progress" id="pageProgress" aria-hidden="true"></div>
 
   <header class="site-header on-dark" id="siteHeader">
     <div class="container header__inner">
@@ -51,7 +53,7 @@
         <a class="nav-tab" href="#evening">The Evening</a>
         <a class="nav-tab" href="#contact">Contact</a>
       </nav>
-      <a class="btn btn--ghost header__cta" href="#couples">Find your photos</a>
+      <a class="btn btn--glass header__cta" href="#couples">Find your photos</a>
       <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
         <span></span><span></span>
       </button>
@@ -61,64 +63,110 @@
   <!-- Full-screen mobile menu -->
   <div class="mobile-menu on-dark" id="mobileMenu" hidden>
     <nav aria-label="Menu">
-      <a class="mobile-menu__link" href="#/">Home</a>
-      <a class="mobile-menu__link" href="#all">All Photos <span id="menuCountAll"></span></a>
-      <a class="mobile-menu__link" href="#couples">Couples <span id="menuCountCouples"></span></a>
-      <a class="mobile-menu__link" href="#evening">The Evening</a>
-      <a class="mobile-menu__link" href="#contact">Contact</a>
+      <a class="mobile-menu__link" href="#/"><span>01</span>Home</a>
+      <a class="mobile-menu__link" href="#all"><span>02</span>All Photos <em id="menuCountAll"></em></a>
+      <a class="mobile-menu__link" href="#couples"><span>03</span>Couples <em id="menuCountCouples"></em></a>
+      <a class="mobile-menu__link" href="#evening"><span>04</span>The Evening</a>
+      <a class="mobile-menu__link" href="#contact"><span>05</span>Contact</a>
     </nav>
-    <a class="btn btn--gold mobile-menu__cta" href="#couples">Find your photos</a>
+    <div class="mobile-menu__foot">
+      <p class="eyebrow">28 November 2026 · Lokoja</p>
+      <a class="btn btn--gold mobile-menu__cta" href="#couples">Find your photos</a>
+    </div>
   </div>
 
   <main id="main">
     <!-- ===================== HOME ===================== -->
     <div id="homeView">
       <section class="hero on-dark" id="hero" aria-labelledby="heroTitle">
+        <div class="hero__aurora" aria-hidden="true">
+          <span class="hero__orb hero__orb--1"></span>
+          <span class="hero__orb hero__orb--2"></span>
+          <span class="hero__orb hero__orb--3"></span>
+        </div>
         <div class="hero__media">
           <img id="heroImage" src="photos/odunayo-02.jpg" alt="A couple embracing in front of the photo backdrop at A New Spark" width="720" height="1080" fetchpriority="high" decoding="async">
         </div>
         <div class="hero__overlay" aria-hidden="true"></div>
+        <div class="hero__embers" id="heroEmbers" aria-hidden="true"></div>
         <span class="hero__vertical" aria-hidden="true">RCCG City of Grace Youth Church — Lokoja</span>
+
         <div class="container hero__content">
-          <p class="eyebrow">28 November 2026 · Couples Dinner</p>
+          <p class="eyebrow hero__eyebrow" data-hero="1"><span class="eyebrow__rule" aria-hidden="true"></span>28 November 2026 · Couples Dinner</p>
           <h1 class="hero__title" id="heroTitle">
-            <span class="hero__line">Rekindle the love.</span>
-            <span class="hero__line">Reignite the <em class="script">fire</em><svg class="flame hero__flame" viewBox="0 0 24 32" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 1.5c.9 4.6 4.2 7 6.6 10.4C20.8 14.8 22 17.4 22 20.6 22 26.4 17.5 30.5 12 30.5S2 26.4 2 20.6c0-3.7 1.9-6.4 4-8.8.2 2.3 1.1 4 2.7 4.6C8.4 12.2 9.2 6.4 12 1.5z"/><path class="inner" d="M12.2 17.5c.4 2.1 2 3.1 3 4.7.6 1 .9 2 .9 3.1 0 2.9-1.8 4.9-4.1 4.9s-4.1-2-4.1-4.9c0-1.7.8-3 1.9-4.2.1 1 .5 1.8 1.2 2.1-.3-2 .1-4.2 1.2-5.7z"/><circle class="spark" cx="20.6" cy="4.2" r="1"/><circle class="spark" cx="4.6" cy="6.8" r=".8"/></svg>.</span>
+            <span class="hero__line"><span class="hero__line-inner" data-hero="2">Rekindle the love.</span></span>
+            <span class="hero__line"><span class="hero__line-inner" data-hero="3">Reignite the <em class="script">fire</em><svg class="flame hero__flame" viewBox="0 0 24 32" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 1.5c.9 4.6 4.2 7 6.6 10.4C20.8 14.8 22 17.4 22 20.6 22 26.4 17.5 30.5 12 30.5S2 26.4 2 20.6c0-3.7 1.9-6.4 4-8.8.2 2.3 1.1 4 2.7 4.6C8.4 12.2 9.2 6.4 12 1.5z"/><path class="inner" d="M12.2 17.5c.4 2.1 2 3.1 3 4.7.6 1 .9 2 .9 3.1 0 2.9-1.8 4.9-4.1 4.9s-4.1-2-4.1-4.9c0-1.7.8-3 1.9-4.2.1 1 .5 1.8 1.2 2.1-.3-2 .1-4.2 1.2-5.7z"/><circle class="spark" cx="20.6" cy="4.2" r="1"/><circle class="spark" cx="4.6" cy="6.8" r=".8"/></svg>.</span></span>
           </h1>
-          <p class="hero__text">Relive the evening. Every smile, every dance, every moment of A New Spark, gathered in one place for you.</p>
-          <div class="hero__actions">
-            <a class="btn btn--gold" href="#all">View all photos
+          <p class="hero__text" data-hero="4">Relive the evening. Every smile, every dance, every moment of A New Spark, gathered in one place for you.</p>
+          <div class="hero__actions" data-hero="5">
+            <a class="btn btn--gold btn--shine" href="#all">View all photos
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <a class="btn btn--ghost" href="#couples">Find your couple</a>
+            <a class="btn btn--glass" href="#couples">Find your couple</a>
           </div>
-          <a class="hero__scroll" href="#couples">See the highlights
-            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <a class="hero__scroll" href="#couples" data-hero="6">
+            <span class="hero__scroll-ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            See the highlights
           </a>
+        </div>
+
+        <div class="hero__foot" aria-hidden="true">
+          <span class="hero__foot-item"><i></i>56 photographs</span>
+          <span class="hero__foot-item"><i></i>23 couples</span>
+          <span class="hero__foot-item"><i></i>One unforgettable evening</span>
         </div>
       </section>
 
-      <section class="features" aria-label="About this gallery">
-        <div class="container features__grid">
-          <div class="feature">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7H8l1.4-2h5.2L16 7h2.5A1.5 1.5 0 0 1 20 8.5V18a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18z"/><circle cx="12" cy="13" r="3.2"/></svg>
-            <h3>Every Moment Captured</h3>
-            <p>Photos from the whole evening, from arrival to the last dance.</p>
-          </div>
-          <div class="feature">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
-            <h3>Find Your Couple</h3>
-            <p>Search your names and see all your photos together.</p>
-          </div>
-          <div class="feature">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></svg>
-            <h3>Download Free</h3>
-            <p>Save your favourite pictures in full quality.</p>
-          </div>
-          <div class="feature">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-6.5-4.1-6.5-9A3.8 3.8 0 0 1 12 8.3 3.8 3.8 0 0 1 18.5 11c0 4.9-6.5 9-6.5 9z"/></svg>
-            <h3>Shared With Love</h3>
-            <p>A keepsake from one beautiful evening of renewal.</p>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span class="marquee__group">A New Spark <em>·</em> 28 November 2026 <em>·</em> RCCG City of Grace Youth Church <em>·</em> Lokoja <em>·</em> Rekindle the love <em>·</em> Reignite the fire <em>·</em></span>
+          <span class="marquee__group">A New Spark <em>·</em> 28 November 2026 <em>·</em> RCCG City of Grace Youth Church <em>·</em> Lokoja <em>·</em> Rekindle the love <em>·</em> Reignite the fire <em>·</em></span>
+        </div>
+      </div>
+
+      <section class="features bento" aria-label="About this gallery">
+        <div class="container">
+          <div class="bento__grid features__grid">
+            <article class="feature frosted reveal">
+              <span class="feature__icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7H8l1.4-2h5.2L16 7h2.5A1.5 1.5 0 0 1 20 8.5V18a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18z"/><circle cx="12" cy="13" r="3.2"/></svg>
+              </span>
+              <div class="feature__body">
+                <h3>Every moment captured</h3>
+                <p>Photos from the whole evening, from arrival to the last dance.</p>
+              </div>
+              <span class="feature__index" aria-hidden="true">01</span>
+            </article>
+            <article class="feature frosted reveal">
+              <span class="feature__icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+              </span>
+              <div class="feature__body">
+                <h3>Find your couple</h3>
+                <p>Search your names and see all your photos together.</p>
+              </div>
+              <span class="feature__index" aria-hidden="true">02</span>
+            </article>
+            <article class="feature frosted reveal">
+              <span class="feature__icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></svg>
+              </span>
+              <div class="feature__body">
+                <h3>Download free</h3>
+                <p>Save your favourite pictures in full quality.</p>
+              </div>
+              <span class="feature__index" aria-hidden="true">03</span>
+            </article>
+            <article class="feature frosted reveal">
+              <span class="feature__icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-6.5-4.1-6.5-9A3.8 3.8 0 0 1 12 8.3 3.8 3.8 0 0 1 18.5 11c0 4.9-6.5 9-6.5 9z"/></svg>
+              </span>
+              <div class="feature__body">
+                <h3>Shared with love</h3>
+                <p>A keepsake from one beautiful evening of renewal.</p>
+              </div>
+              <span class="feature__index" aria-hidden="true">04</span>
+            </article>
           </div>
         </div>
       </section>
@@ -128,8 +176,8 @@
         <div class="container">
           <div class="section-head">
             <div>
-              <p class="eyebrow">The Couples</p>
-              <h2 class="section-title" id="couplesTitle">Every couple tells a beautiful story</h2>
+              <p class="eyebrow"><span class="eyebrow__rule" aria-hidden="true"></span>The couples</p>
+              <h2 class="section-title" id="couplesTitle">Every couple tells a <em class="em-serif">beautiful story</em></h2>
             </div>
             <div class="section-head__aside">
               <p class="section-head__note">Search for your names to see every photo of you together.</p>
@@ -139,7 +187,7 @@
             </div>
           </div>
 
-          <div class="couples-toolbar">
+          <div class="couples-toolbar reveal">
             <label class="search" id="searchWrap">
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
               <input type="search" id="coupleSearch" placeholder="Search by name…" aria-label="Search couples by name" autocomplete="off">
@@ -150,7 +198,7 @@
           <div class="couples-scroller" id="couplesScroller">
             <div class="couples-grid" id="couplesGrid"></div>
           </div>
-          <div class="scroller-hint" aria-hidden="true">Swipe to see every couple →</div>
+          <div class="scroller-hint" aria-hidden="true">Swipe to see every couple <span>→</span></div>
         </div>
       </section>
 
@@ -159,7 +207,7 @@
         <div class="container">
           <div class="section-head">
             <div>
-              <p class="eyebrow">The Gallery</p>
+              <p class="eyebrow"><span class="eyebrow__rule" aria-hidden="true"></span>The gallery</p>
               <h2 class="section-title" id="galleryTitle">All the moments</h2>
             </div>
             <p class="section-head__note" id="gallerySummary">Loading photos…</p>
@@ -169,19 +217,28 @@
       </section>
 
       <section class="evening on-dark" id="evening" aria-labelledby="eveningTitle">
+        <div class="evening__aurora" aria-hidden="true"></div>
         <div class="container evening__grid">
-          <div class="evening__photo">
-            <img src="photos/thumbs/olabode-ilesanmi.jpg" alt="A couple on stage in front of the RCCG The City of Grace Youth banner" width="427" height="640" loading="lazy" decoding="async">
+          <div class="evening__visual">
+            <figure class="evening__photo tilt">
+              <img src="photos/thumbs/olabode-ilesanmi.jpg" alt="A couple on stage in front of the RCCG The City of Grace Youth banner" width="427" height="640" loading="lazy" decoding="async">
+              <figcaption class="evening__photo-tag">On stage · A New Spark</figcaption>
+            </figure>
+            <div class="evening__mini bento__mini">
+              <img src="photos/thumbs/folagbade.jpg" alt="A couple smiling together at the dinner" loading="lazy" decoding="async" width="200" height="300">
+              <img src="photos/thumbs/oche-otorkpa-02.jpg" alt="A couple in their finery at A New Spark" loading="lazy" decoding="async" width="200" height="300">
+              <img src="photos/thumbs/nathan-02.jpg" alt="A couple posing together at the photo wall" loading="lazy" decoding="async" width="200" height="300">
+            </div>
           </div>
           <div class="evening__content">
-            <p class="eyebrow">About the evening</p>
+            <p class="eyebrow"><span class="eyebrow__rule" aria-hidden="true"></span>About the evening</p>
             <h2 class="evening__title" id="eveningTitle">A night to rekindle</h2>
             <p class="evening__script">Love, renewed</p>
             <p class="evening__text">A New Spark was a dinner hosted by RCCG City of Grace Youth Church for couples to renew their love, rekindle their commitment and keep the flame burning. Thank you to every couple who joined us.</p>
-            <a class="btn btn--gold" href="#all">See all photos
+            <a class="btn btn--gold btn--shine" href="#all">See all photos
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <div class="quote-card" id="quoteCard" aria-label="What guests said">
+            <div class="quote-card frosted" id="quoteCard" aria-label="What guests said">
               <div class="quote-card__mark" aria-hidden="true">“</div>
               <div class="quote is-active">
                 <div class="stars" aria-label="5 out of 5 stars">
@@ -211,7 +268,7 @@
       </section>
 
       <section class="cta" id="contact" aria-labelledby="ctaTitle">
-        <div class="container cta__inner">
+        <div class="container cta__inner reveal">
           <div class="cta__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7H8l1.4-2h5.2L16 7h2.5A1.5 1.5 0 0 1 20 8.5V18a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18z"/><circle cx="12" cy="13" r="3.2"/></svg>
           </div>
@@ -219,7 +276,7 @@
             <h2 class="cta__title" id="ctaTitle">Can’t find your photos?</h2>
             <p class="cta__text">Tell us your names and we’ll help you find them. If you would like any photo removed, just let us know.</p>
           </div>
-          <a class="btn btn--dark" href="mailto:organisers@example.com?subject=A%20New%20Spark%20photos">Contact the organisers
+          <a class="btn btn--dark btn--shine" href="mailto:organisers@example.com?subject=A%20New%20Spark%20photos">Contact the organisers
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
         </div>
@@ -229,21 +286,22 @@
     <!-- ===================== COUPLE ===================== -->
     <div id="coupleView" hidden>
       <section class="couple-hero on-dark" aria-labelledby="coupleTitle">
+        <div class="couple-hero__aurora" aria-hidden="true"></div>
         <div class="container couple-hero__grid">
           <div class="couple-hero__text">
             <a class="back-link" href="#couples">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Back to couples
             </a>
-            <p class="eyebrow">Couple</p>
+            <p class="eyebrow"><span class="eyebrow__rule" aria-hidden="true"></span>Couple</p>
             <h1 class="couple-hero__title" id="coupleTitle"></h1>
             <p class="couple-hero__meta" id="coupleMeta"></p>
             <div class="couple-hero__actions">
-              <button class="btn btn--gold" id="downloadAll" type="button" hidden>
+              <button class="btn btn--gold btn--shine" id="downloadAll" type="button" hidden>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 <span id="downloadAllLabel">Download all</span>
               </button>
-              <a class="btn btn--ghost" href="#all">All photos</a>
+              <a class="btn btn--glass" href="#all">All photos</a>
             </div>
           </div>
           <div class="couple-hero__cover" id="coupleCover" aria-hidden="true"></div>
@@ -263,15 +321,16 @@
 
     <!-- ===================== NOT FOUND (in-app routes) ===================== -->
     <div id="notFoundView" hidden>
-      <section class="notfound">
+      <section class="notfound on-dark">
+        <div class="notfound__glow" aria-hidden="true"></div>
         <div class="container">
           <svg class="flame" viewBox="0 0 24 32" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 1.5c.9 4.6 4.2 7 6.6 10.4C20.8 14.8 22 17.4 22 20.6 22 26.4 17.5 30.5 12 30.5S2 26.4 2 20.6c0-3.7 1.9-6.4 4-8.8.2 2.3 1.1 4 2.7 4.6C8.4 12.2 9.2 6.4 12 1.5z"/><path class="inner" d="M12.2 17.5c.4 2.1 2 3.1 3 4.7.6 1 .9 2 .9 3.1 0 2.9-1.8 4.9-4.1 4.9s-4.1-2-4.1-4.9c0-1.7.8-3 1.9-4.2.1 1 .5 1.8 1.2 2.1-.3-2 .1-4.2 1.2-5.7z"/><circle class="spark" cx="20.6" cy="4.2" r="1"/><circle class="spark" cx="4.6" cy="6.8" r=".8"/></svg>
           <p class="notfound__code" id="nfCode">404</p>
           <h1 id="nfTitle">We couldn’t find that page</h1>
           <p id="nfText">The link may be out of date, or the couple may have been renamed. Head back to the gallery to keep browsing.</p>
           <div class="notfound__actions">
-            <a class="btn btn--dark" href="#/">Go home</a>
-            <a class="btn btn--outline" href="#couples">Browse couples</a>
+            <a class="btn btn--gold" href="#/">Go home</a>
+            <a class="btn btn--glass" href="#couples">Browse couples</a>
           </div>
         </div>
       </section>
@@ -279,6 +338,7 @@
   </main>
 
   <footer class="site-footer on-dark">
+    <div class="footer__glow" aria-hidden="true"></div>
     <div class="container footer__grid">
       <div class="footer__brand">
         <a class="brand" href="#/" aria-label="A New Spark, home">
@@ -337,15 +397,25 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <figure class="lightbox__figure">
-        <img id="lbImage" src="" alt="">
+        <div class="lightbox__frame">
+          <img id="lbImage" src="" alt="">
+        </div>
         <figcaption class="lightbox__caption" id="lbCaption"></figcaption>
       </figure>
       <button class="lb-arrow lb-arrow--next" id="lbNext" type="button" aria-label="Next photo">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
     </div>
+    <div class="lightbox__progress" aria-hidden="true"><span id="lbBar"></span></div>
   </dialog>
 
+  <noscript>
+    <style>
+      /* Without JavaScript the gallery stays empty; explain instead of showing a blank band. */
+      .js-only-hint { display: block; }
+      .gallery-panel::before { content: "This gallery needs JavaScript to load the photos. Please enable it and reload."; display: block; padding: 40px 20px; text-align: center; color: #6d5d60; }
+    </style>
+  </noscript>
   <script src="assets/vendor/jszip.min.js" defer></script>
   <script src="assets/js/app.js" defer></script>
 </body>
