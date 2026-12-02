@@ -122,7 +122,10 @@
   /* Couples & references                                                */
   /* ------------------------------------------------------------------ */
   const coupleById = id => state.couples.find(c => c.id === id);
-  const sortedCouples = () => state.couples.slice().sort((a, b) => a.names.localeCompare(b.names, undefined, { sensitivity: 'base' }));
+  // Sort by family name, skipping the leading title (see the same rule in assets/js/app.js).
+  const TITLE_RE = /^(?:(?:Deacon|Deaconess|Pastor|Pastor\s*\(Mrs\)|Mr|Mrs|Ms|Dr|Chief|Engr|Rev)\s+)+/i;
+  const surnameOf = names => { const first = String(names || '').split(/\s*&\s*/)[0].trim(); return first.replace(TITLE_RE, '').trim() || first; };
+  const sortedCouples = () => state.couples.slice().sort((a, b) => surnameOf(a.names).localeCompare(surnameOf(b.names), undefined, { sensitivity: 'base' }) || a.names.localeCompare(b.names, undefined, { sensitivity: 'base' }));
   function uniqueCoupleId(base) { let id = base, n = 2; while (coupleById(id)) id = `${base}-${n++}`; return id; }
   function namesFromFile(name) { return name.replace(/\.[^.]+$/, '').replace(/\s+and\s+/gi, ' & ').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim(); }
   function addCouple(names) {

@@ -1,22 +1,22 @@
 [
   {
     "id": "adedeji",
-    "names": "Deacon & Deaconess Adetola Adedeji",
+    "names": "Deacon Adetola Adedeji & Deaconess Adetola Adedeji",
     "file": "references/adedeji.jpg"
   },
   {
     "id": "odunayo",
-    "names": "Deacon & Deaconess Odunayo",
+    "names": "Deacon Odunayo & Deaconess Odunayo",
     "file": "references/odunayo.jpg"
   },
   {
     "id": "olabode-ilesanmi",
-    "names": "Deacon & Deaconess Olabode Ilesanmi",
+    "names": "Deacon Olabode Ilesanmi & Deaconess Olabode Ilesanmi",
     "file": "references/olabode-ilesanmi.jpg"
   },
   {
     "id": "wilfred",
-    "names": "Deacon & Deaconess Wilfred",
+    "names": "Deacon Wilfred & Deaconess Wilfred",
     "file": "references/wilfred.jpg"
   },
   {
@@ -26,47 +26,47 @@
   },
   {
     "id": "amos",
-    "names": "Mr & Mrs Amos",
+    "names": "Mr Amos & Mrs Amos",
     "file": "references/amos.jpg"
   },
   {
     "id": "ayodeji",
-    "names": "Mr & Mrs Ayodeji",
+    "names": "Mr Ayodeji & Mrs Ayodeji",
     "file": "references/ayodeji.jpg"
   },
   {
     "id": "babatunde-emmanuel",
-    "names": "Mr & Mrs Babatunde Emmanuel",
+    "names": "Mr Babatunde Emmanuel & Mrs Babatunde Emmanuel",
     "file": "references/babatunde-emmanuel.jpg"
   },
   {
     "id": "folagbade",
-    "names": "Mr & Mrs Folagbade",
+    "names": "Mr Folagbade & Mrs Folagbade",
     "file": "references/folagbade.jpg"
   },
   {
     "id": "frank-ukor",
-    "names": "Mr & Mrs Frank Ukor",
+    "names": "Mr Frank Ukor & Mrs Frank Ukor",
     "file": "references/frank-ukor.jpg"
   },
   {
     "id": "harrison",
-    "names": "Mr & Mrs Harrison",
+    "names": "Mr Harrison & Mrs Harrison",
     "file": "references/harrison.jpg"
   },
   {
     "id": "jonathan",
-    "names": "Mr & Mrs Jonathan",
+    "names": "Mr Jonathan & Mrs Jonathan",
     "file": "references/jonathan.jpg"
   },
   {
     "id": "mathew",
-    "names": "Mr & Mrs Mathew",
+    "names": "Mr Mathew & Mrs Mathew",
     "file": "references/mathew.jpg"
   },
   {
     "id": "oyeleke",
-    "names": "Mr & Mrs Oyeleke",
+    "names": "Mr Oyeleke & Mrs Oyeleke",
     "file": "references/oyeleke.jpg"
   },
   {
@@ -96,22 +96,22 @@
   },
   {
     "id": "arome-barnabas",
-    "names": "Pastor & Deaconess Arome Barnabas",
+    "names": "Pastor Arome Barnabas & Deaconess Arome Barnabas",
     "file": "references/arome-barnabas.jpg"
   },
   {
     "id": "george-michael",
-    "names": "Pastor & Deaconess George Michael",
+    "names": "Pastor George Michael & Deaconess George Michael",
     "file": "references/george-michael.jpg"
   },
   {
     "id": "olalekan-ihinkalu",
-    "names": "Pastor & Deaconess Olalekan Ihinkalu",
+    "names": "Pastor Olalekan Ihinkalu & Deaconess Olalekan Ihinkalu",
     "file": "references/olalekan-ihinkalu.jpg"
   },
   {
     "id": "oche-otorkpa",
-    "names": "Pastor & Pastor (Mrs) Oche Otorkpa",
+    "names": "Pastor Oche Otorkpa & Pastor (Mrs) Oche Otorkpa",
     "file": "references/oche-otorkpa.jpg"
   }
 ]

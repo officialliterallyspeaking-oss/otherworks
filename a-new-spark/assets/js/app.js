@@ -62,12 +62,21 @@
     return i >= 0 ? file.slice(0, i + 1) + 'thumbs/' + file.slice(i + 1) : 'thumbs/' + file;
   }
 
+  // Couples are listed by family name. Names read "Mr Ayodeji & Mrs Ayodeji" or
+  // "Deacon Adetola Adedeji & Deaconess Adetola Adedeji", so the leading title has to be
+  // skipped before comparing — otherwise every Deacon and Pastor sorts to the top.
+  const TITLE_RE = /^(?:(?:Deacon|Deaconess|Pastor|Pastor\s*\(Mrs\)|Mr|Mrs|Ms|Dr|Chief|Engr|Rev)\s+)+/i;
+  function surnameOf(names) {
+    const first = String(names || '').split(/\s*&\s*/)[0].trim();     // the first person in the pair
+    return first.replace(TITLE_RE, '').trim() || first;
+  }
+
   function normalise(raw) {
     const data = raw && typeof raw === 'object' ? raw : {};
     const couples = (Array.isArray(data.couples) ? data.couples : [])
       .filter(c => c && c.id)
       .map(c => ({ id: String(c.id), names: String(c.names || c.id).trim(), cover: c.cover ? String(c.cover) : null }))
-      .sort((a, b) => a.names.localeCompare(b.names, undefined, { sensitivity: 'base' }));
+      .sort((a, b) => surnameOf(a.names).localeCompare(surnameOf(b.names), undefined, { sensitivity: 'base' }) || a.names.localeCompare(b.names, undefined, { sensitivity: 'base' }));
 
     const ids = new Set(couples.map(c => c.id));
     const photos = (Array.isArray(data.photos) ? data.photos : [])
@@ -124,10 +133,14 @@
     return p.couples.map(id => state.byId.get(id)).filter(Boolean).map(c => c.names);
   }
 
+  // Alt text for a photo. With a pair, "A & B with C & D" reads naturally;
+  // a couple's own gallery gets the plain name so it is not doubled up.
   function altFor(p) {
     if (p.alt) return p.alt;
     const names = namesFor(p);
-    return names.length ? `${names.join(' and ')} at A New Spark` : 'Guests at A New Spark couples dinner';
+    if (!names.length) return 'Guests at A New Spark couples dinner';
+    if (names.length === 1) return `${names[0]} at A New Spark`;
+    return `${names.slice(0, -1).join(', ')} with ${names[names.length - 1]} at A New Spark`;
   }
 
   function plural(n, word) { return `${n} ${word}${n === 1 ? '' : 's'}`; }
