@@ -41,6 +41,7 @@
     panel: $('#galleryPanel'), search: $('#coupleSearch'), couplesGrid: $('#couplesGrid'), couplesCount: $('#couplesCount'),
     menuBtn: $('#menuBtn'), mobileMenu: $('#mobileMenu'), menuCountAll: $('#menuCountAll'), menuCountCouples: $('#menuCountCouples'),
     coupleTitle: $('#coupleTitle'), coupleMeta: $('#coupleMeta'), coupleGallery: $('#coupleGallery'), coupleNav: $('#coupleNav'),
+    coupleCover: $('#coupleCover'), coupleCount: $('#coupleCount'), downloadAll: $('#downloadAll'), downloadAllLabel: $('#downloadAllLabel'),
     nfCode: $('#nfCode'), nfTitle: $('#nfTitle'), nfText: $('#nfText'),
     quoteCard: $('#quoteCard'), quoteDots: $('#quoteDots'),
     shareWhatsApp: $('#shareWhatsApp'), shareCopy: $('#shareCopy'),
@@ -364,11 +365,23 @@
     strong.textContent = plural(photos.length, 'photo');
     els.coupleMeta.append(strong, document.createTextNode(' · A New Spark, 28 November 2026 · RCCG City of Grace Youth Church, Lokoja'));
 
+    // Cover: the couple's own portrait if they have one, otherwise their first photo.
+    const coverPhoto = (couple.cover && photos.find(p => p.file === couple.cover)) || photos[0] || null;
+    els.coupleCover.replaceChildren();
+    els.coupleCover.classList.toggle('couple-hero__cover--empty', !coverPhoto);
+    if (coverPhoto) {
+      const img = document.createElement('img');
+      img.src = coverPhoto.thumb; img.alt = ''; img.decoding = 'async';
+      if (coverPhoto.w && coverPhoto.h) { img.width = coverPhoto.w; img.height = coverPhoto.h; }
+      els.coupleCover.appendChild(img);
+    }
+
+    els.coupleCount.textContent = photos.length ? `Showing ${photos.length} of ${photos.length}` : '';
+    els.downloadAll.hidden = !(photos.length && window.JSZip);
+    els.downloadAll.onclick = () => downloadAll(couple, photos);
+
     if (photos.length) {
-      const grid = document.createElement('div');
-      grid.className = 'masonry';
-      photos.forEach((p, i) => grid.appendChild(photoItem(p, photos, i)));
-      els.coupleGallery.replaceChildren(grid);
+      renderJustified(els.coupleGallery, photos);
     } else {
       els.coupleGallery.replaceChildren(emptyState('No photos yet', 'Photos of this couple have not been added yet. Please check back soon.'));
     }
@@ -389,6 +402,97 @@
       els.coupleNav.appendChild(a);
     }
     observeReveals(els.coupleGallery);
+  }
+
+  /* Justified rows: pack photos into rows that fill the container width at a fixed height.
+     Landscape shots take more width, portraits less; the last row keeps the normal height
+     and a single photo is shown on its own, centred, never stretched. */
+  function renderJustified(container, photos) {
+    container.replaceChildren();
+    let W = container.clientWidth || container.getBoundingClientRect().width;
+    if (!W) {
+      // Not laid out yet (view still hidden, or a background tab): retry on the next frames,
+      // then fall back to the viewport width so the photos always render.
+      const tries = (container.__packTries = (container.__packTries || 0) + 1);
+      if (tries <= 3) {
+        const token = (container.__packToken = (container.__packToken || 0) + 1);
+        requestAnimationFrame(() => { if (container.__packToken === token) renderJustified(container, photos); });
+        return;
+      }
+      W = Math.max(320, (window.innerWidth || 1200) - 32);
+    }
+    container.__packTries = 0;
+    const gap = W >= 1100 ? 16 : W >= 640 ? 14 : 10;
+    const targetH = W >= 1100 ? 300 : W >= 640 ? 250 : Math.min(240, Math.round(W * 0.62));
+    const ratio = p => (p.w && p.h) ? p.w / p.h : 2 / 3;
+    const rows = []; let row = [], sum = 0;
+    for (const p of photos) {
+      row.push(p); sum += ratio(p);
+      if (targetH * sum + gap * (row.length - 1) >= W) { rows.push(row); row = []; sum = 0; }
+    }
+    if (row.length) rows.push(row);
+
+    const frag = document.createDocumentFragment();
+    rows.forEach((r, ri) => {
+      const last = ri === rows.length - 1;
+      const rowEl = document.createElement('div'); rowEl.className = 'gallery-rows__row';
+      const ratios = r.reduce((a, p) => a + ratio(p), 0);
+      // Height that makes this row exactly fill the width; the last row is not stretched beyond the target height.
+      const fillH = (W - gap * (r.length - 1)) / ratios;
+      const h = last ? Math.min(targetH, fillH) : fillH;
+      // The trailing row keeps a natural height, so it may be narrower than the page: centre it.
+      if (last && Math.round(h * ratios + gap * (r.length - 1)) < W - 2) rowEl.classList.add('gallery-rows__row--single');
+      // Integer widths, with the rounding remainder spread so a full row is pixel-exact.
+      const widths = r.map(p => Math.floor(h * ratio(p)));
+      let remainder = Math.round(h * ratios + gap * (r.length - 1)) - widths.reduce((a, b) => a + b, 0) - gap * (r.length - 1);
+      const order = r.map((_, i) => i).sort((a, b) => widths[b] - widths[a]);
+      for (let k = 0; remainder > 0 && order.length; k++, remainder--) widths[order[k % order.length]] += 1;
+      const hPx = Math.round(h);
+      r.forEach((p, i) => {
+        const a = photoItem(p, photos, photos.indexOf(p));
+        a.style.height = `${hPx}px`;
+        a.style.width = `${widths[i]}px`;
+        if (r.length === 1) {
+          a.classList.add('masonry__item--single');
+          // One photo alone: keep its shape, cap the height, and never blow up a small source image.
+          const maxH = Math.min(targetH * 1.15, (p.h || targetH), (W / ratio(p)));
+          a.style.height = `${Math.round(maxH)}px`; a.style.width = `${Math.round(maxH * ratio(p))}px`;
+        }
+        a.style.setProperty('--d', `${Math.min(i, 6) * 45}ms`);
+        rowEl.appendChild(a);
+      });
+      frag.appendChild(rowEl);
+    });
+    container.appendChild(frag);
+    observeReveals(container);
+  }
+
+  async function downloadAll(couple, photos) {
+    const label = els.downloadAllLabel.textContent;
+    const btn = els.downloadAll;
+    btn.disabled = true; els.downloadAllLabel.textContent = 'Preparing…';
+    try {
+      const zip = new window.JSZip();
+      const folder = zip.folder('photos');
+      let done = 0;
+      for (const p of photos) {
+        const res = await fetch(p.file);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        folder.file(p.file.split('/').pop(), await res.arrayBuffer());
+        done++;
+        els.downloadAllLabel.textContent = `Adding ${done} of ${photos.length}…`;
+      }
+      const blob = await zip.generateAsync({ type: 'blob' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${couple.names.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase() || couple.id}-a-new-spark.zip`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      els.downloadAllLabel.textContent = 'Downloaded ✓';
+    } catch (err) {
+      els.downloadAllLabel.textContent = 'Could not prepare zip';
+    }
+    setTimeout(() => { els.downloadAllLabel.textContent = label; btn.disabled = false; }, 2500);
   }
 
   function renderNotFound(r) {
@@ -576,6 +680,12 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !els.mobileMenu.hidden) { setMenu(false); els.menuBtn.focus(); } });
     const mq = window.matchMedia ? window.matchMedia('(min-width: 900px)') : null;
     if (mq) { const onChange = () => { if (mq.matches && !els.mobileMenu.hidden) setMenu(false); }; mq.addEventListener ? mq.addEventListener('change', onChange) : mq.addListener && mq.addListener(onChange); }
+    // The justified gallery depends on the container width: re-pack on resize while a couple page is open.
+    let rt = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(rt);
+      rt = setTimeout(() => { if (state.route.view === 'couple' && state.byId.get(state.route.id)) renderJustified(els.coupleGallery, state.byCouple.get(state.route.id) || []); }, 120);
+    });
     let t = null;
     els.search.addEventListener('input', () => {
       clearTimeout(t);

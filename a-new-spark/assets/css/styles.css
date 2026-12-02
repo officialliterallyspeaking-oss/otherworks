@@ -443,22 +443,53 @@ p { margin: 0; }
 @media (min-width: 1100px) { .couple-card__name { font-size: 15px; } }
 
 /* ---------- Couple page ---------- */
-.couple-hero { background: var(--wine-950); color: var(--on-dark); padding: calc(var(--header-h) + 40px) 0 44px; position: relative; overflow: hidden; }
+.couple-hero { background: var(--wine-950); color: var(--on-dark); padding: calc(var(--header-h) + 32px) 0 44px; position: relative; overflow: hidden; }
 .couple-hero::after {
-  content: ""; position: absolute; right: -80px; top: -40px; width: 360px; height: 360px; border-radius: 50%;
+  content: ""; position: absolute; right: -80px; top: -40px; width: 420px; height: 420px; border-radius: 50%;
   background: radial-gradient(circle, rgba(201, 166, 107, 0.18), transparent 65%); pointer-events: none;
 }
+.couple-hero__grid { display: grid; gap: 28px; align-items: end; }
+.couple-hero__text { min-width: 0; }
 .back-link {
   display: inline-flex; align-items: center; gap: 8px; margin-bottom: 28px;
   color: var(--gold-400); text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
 }
 .back-link svg { width: 14px; height: 14px; transition: transform .2s ease; }
 .back-link:hover svg { transform: translateX(-3px); }
-.couple-hero__title { font-size: clamp(2rem, 7vw, 3.4rem); margin-bottom: 12px; }
-.couple-hero__meta { color: var(--on-dark-muted); font-size: 14px; }
+.couple-hero__title { font-size: clamp(2rem, 6.5vw, 3.6rem); margin-bottom: 14px; line-height: 1.08; }
+.couple-hero__meta { color: var(--on-dark-muted); font-size: 14px; line-height: 1.6; max-width: 48ch; }
 .couple-hero__meta strong { color: var(--gold-400); font-weight: 600; }
+.couple-hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.couple-hero__cover {
+  position: relative; border-radius: var(--radius); overflow: hidden; background: var(--wine-900);
+  aspect-ratio: 4 / 5; max-width: 420px; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+}
+.couple-hero__cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.couple-hero__cover--empty { display: none; }
+@media (min-width: 900px) {
+  .couple-hero { padding: calc(var(--header-h) + 48px) 0 56px; }
+  .couple-hero__grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 64px; align-items: center; }
+  .couple-hero__cover { max-width: 400px; justify-self: end; aspect-ratio: 4 / 5; }
+}
+
 .couple-body { background: var(--cream-50); padding: 40px 0 72px; }
-.couple-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+.couple-body__head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.couple-body__title { font-size: 22px; }
+.couple-body__note { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-500); font-weight: 600; }
+
+/* Justified rows (Flickr / Photos style): JS packs each row to the full width at a fixed height */
+.gallery-rows { display: flex; flex-direction: column; gap: 10px; }
+.gallery-rows__row { display: flex; gap: 10px; }
+.gallery-rows .masonry__item { margin: 0; flex: 0 0 auto; }
+.gallery-rows .masonry__item img { height: 100%; width: 100%; object-fit: cover; }
+.gallery-rows .masonry__item--single { flex: 1 1 auto; }
+.gallery-rows__row--single { justify-content: center; }
+.gallery-rows__row--single .masonry__item { max-width: 100%; }
+@media (min-width: 640px) { .gallery-rows, .gallery-rows__row { gap: 14px; } }
+@media (min-width: 1100px) { .gallery-rows, .gallery-rows__row { gap: 16px; } }
+.gallery-rows .empty { align-self: stretch; }
+
+.couple-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--line); flex-wrap: wrap; }
 .couple-nav a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--wine-700); font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
 .couple-nav a:hover { color: var(--gold-700); }
 .couple-nav svg { width: 14px; height: 14px; }
