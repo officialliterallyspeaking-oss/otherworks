@@ -622,6 +622,520 @@
       "couples": [
         "odunayo"
       ]
+    },
+    {
+      "file": "photos/odunayo-09.jpg",
+      "thumb": "photos/thumbs/odunayo-09.jpg",
+      "w": 720,
+      "h": 1080,
+      "couples": [
+        "odunayo"
+      ]
+    },
+    {
+      "file": "photos/olorunfemi-02.jpg",
+      "thumb": "photos/thumbs/olorunfemi-02.jpg",
+      "w": 720,
+      "h": 1080,
+      "couples": [
+        "olorunfemi"
+      ]
+    },
+    {
+      "file": "photos/wilfred-02.jpg",
+      "thumb": "photos/thumbs/wilfred-02.jpg",
+      "w": 720,
+      "h": 1080,
+      "couples": [
+        "wilfred"
+      ]
+    },
+    {
+      "file": "photos/oche-otorkpa-04.jpg",
+      "thumb": "photos/thumbs/oche-otorkpa-04.jpg",
+      "w": 720,
+      "h": 1080,
+      "couples": [
+        "oche-otorkpa"
+      ]
+    },
+    {
+      "file": "photos/olabode-ilesanmi-05.jpg",
+      "thumb": "photos/thumbs/olabode-ilesanmi-05.jpg",
+      "w": 1080,
+      "h": 720,
+      "couples": [
+        "olabode-ilesanmi"
+      ]
+    },
+    {
+      "file": "photos/olabode-ilesanmi-06.jpg",
+      "thumb": "photos/thumbs/olabode-ilesanmi-06.jpg",
+      "w": 1080,
+      "h": 720,
+      "couples": [
+        "olabode-ilesanmi"
+      ]
+    },
+    {
+      "file": "photos/guest-05.jpg",
+      "thumb": "photos/thumbs/guest-05.jpg",
+      "w": 1080,
+      "h": 720,
+      "couples": []
+    },
+    {
+      "file": "photos/guest-06.jpg",
+      "thumb": "photos/thumbs/guest-06.jpg",
+      "w": 1080,
+      "h": 720,
+      "couples": []
+    },
+    {
+      "file": "photos/olabode-ilesanmi-07.jpg",
+      "thumb": "photos/thumbs/olabode-ilesanmi-07.jpg",
+      "w": 1080,
+      "h": 720,
+      "couples": [
+        "olabode-ilesanmi"
+      ]
+    },
+    {
+      "file": "photos/guest-07.jpg",
+      "thumb": "photos/thumbs/guest-07.jpg",
+      "w": 720,
+      "h": 1080,
+      "couples": []
+    },
+    {
+      "file": "photos/guest-08.jpg",
+      "thumb": "photos/thumbs/guest-08.jpg",
+      "w": 720,
+      "h": 1080,
+      "couples": []
+    },
+    {
+      "file": "photos/ayodeji-02.jpg",
+      "thumb": "photos/thumbs/ayodeji-02.jpg",
+      "w": 1080,
+      "h": 720,
+      "couples": [
+        "ayodeji"
+      ]
+    },
+    {
+      "file": "photos/guest-09.jpg",
+      "thumb": "photos/thumbs/guest-09.jpg",
+      "w": 720,
+      "h": 1080,
+      "couples": []
+    },
+    {
+      "file": "photos/guest-10.jpg",
+      "thumb": "photos/thumbs/guest-10.jpg",
+      "w": 720,
+      "h": 1080,
+      "couples": []
+    },
+    {
+      "file": "photos/harrison-02.jpg",
+      "thumb": "photos/thumbs/harrison-02.jpg",
+      "w": 720,
+      "h": 1080,
+      "couples": [
+        "harrison"
+      ]
+    },
+    {
+      "file": "photos/mathew-02.jpg",
+      "thumb": "photos/thumbs/mathew-02.jpg",
+      "w": 720,
+      "h": 1080,
+      "couples": [
+        "mathew"
+      ]
+    },
+    {
+      "file": "photos/guest-11.jpg",
+      "thumb": "photos/thumbs/guest-11.jpg",
+      "w": 720,
+      "h": 1080,
+      "couples": []
+    },
+    {
+      "file": "photos/guest-12.jpg",
+      "thumb": "photos/thumbs/guest-12.jpg",
+      "w": 720,
+      "h": 1080,
+      "couples": []
+    },
+    {
+      "file": "photos/oche-otorkpa-05.jpg",
+      "thumb": "photos/thumbs/oche-otorkpa-05.jpg",
+      "w": 720,
+      "h": 1080,
+      "couples": [
+        "oche-otorkpa"
+      ]
+    },
+    {
+      "file": "photos/oche-otorkpa-06.jpg",
+      "thumb": "photos/thumbs/oche-otorkpa-06.jpg",
+      "w": 720,
+      "h": 1080,
+      "couples": [
+        "oche-otorkpa"
+      ]
+    },
+    {
+      "file": "photos/guest-13.jpg",
+      "thumb": "photos/thumbs/guest-13.jpg",
+      "w": 720,
+      "h": 1080,
+      "couples": []
+    },
+    {
+      "file": "photos/oche-otorkpa-07.jpg",
+      "thumb": "photos/thumbs/oche-otorkpa-07.jpg",
+      "w": 1080,
+      "h": 720,
+      "couples": [
+        "oche-otorkpa"
+      ]
+    },
+    {
+      "file": "photos/oche-otorkpa-08.jpg",
+      "thumb": "photos/thumbs/oche-otorkpa-08.jpg",
+      "w": 720,
+      "h": 1080,
+      "couples": [
+        "oche-otorkpa"
+      ]
+    },
+    {
+      "file": "photos/oche-otorkpa-09.jpg",
+      "thumb": "photos/thumbs/oche-otorkpa-09.jpg",
+      "w": 1080,
+      "h": 720,
+      "couples": [
+        "oche-otorkpa"
+      ]
+    },
+    {
+      "file": "photos/harrison-03.jpg",
+      "thumb": "photos/thumbs/harrison-03.jpg",
+      "w": 1080,
+      "h": 720,
+      "couples": [
+        "harrison"
+      ]
+    },
+    {
+      "file": "photos/mathew-03.jpg",
+      "thumb": "photos/thumbs/mathew-03.jpg",
+      "w": 1080,
+      "h": 720,
+      "couples": [
+        "mathew"
+      ]
+    },
+    {
+      "file": "photos/guest-14.jpg",
+      "thumb": "photos/thumbs/guest-14.jpg",
+      "w": 1080,
+      "h": 720,
+      "couples": []
+    },
+    {
+      "file": "photos/guest-15.jpg",
+      "thumb": "photos/thumbs/guest-15.jpg",
+      "w": 720,
+      "h": 1080,
+      "couples": []
+    },
+    {
+      "file": "photos/guest-16.jpg",
+      "thumb": "photos/thumbs/guest-16.jpg",
+      "w": 1080,
+      "h": 720,
+      "couples": []
+    },
+    {
+      "file": "photos/guest-17.jpg",
+      "thumb": "photos/thumbs/guest-17.jpg",
+      "w": 1080,
+      "h": 720,
+      "couples": []
+    },
+    {
+      "file": "photos/amos-03.jpg",
+      "thumb": "photos/thumbs/amos-03.jpg",
+      "w": 1080,
+      "h": 720,
+      "couples": [
+        "amos"
+      ]
+    },
+    {
+      "file": "photos/oyeleke-02.jpg",
+      "thumb": "photos/thumbs/oyeleke-02.jpg",
+      "w": 1080,
+      "h": 720,
+      "couples": [
+        "oyeleke"
+      ]
+    },
+    {
+      "file": "photos/harrison-04.jpg",
+      "thumb": "photos/thumbs/harrison-04.jpg",
+      "w": 1080,
+      "h": 720,
+      "couples": [
+        "harrison"
+      ]
+    },
+    {
+      "file": "photos/ayodeji-03.jpg",
+      "thumb": "photos/thumbs/ayodeji-03.jpg",
+      "w": 1080,
+      "h": 720,
+      "couples": [
+        "ayodeji"
+      ]
+    },
+    {
+      "file": "photos/oche-otorkpa-10.jpg",
+      "thumb": "photos/thumbs/oche-otorkpa-10.jpg",
+      "w": 1080,
+      "h": 720,
+      "couples": [
+        "oche-otorkpa"
+      ]
+    },
+    {
+      "file": "photos/oche-otorkpa-11.jpg",
+      "thumb": "photos/thumbs/oche-otorkpa-11.jpg",
+      "w": 720,
+      "h": 1080,
+      "couples": [
+        "oche-otorkpa"
+      ]
+    },
+    {
+      "file": "photos/oche-otorkpa-12.jpg",
+      "thumb": "photos/thumbs/oche-otorkpa-12.jpg",
+      "w": 720,
+      "h": 1080,
+      "couples": [
+        "oche-otorkpa"
+      ]
+    },
+    {
+      "file": "photos/oche-otorkpa-13.jpg",
+      "thumb": "photos/thumbs/oche-otorkpa-13.jpg",
+      "w": 720,
+      "h": 1080,
+      "couples": [
+        "oche-otorkpa"
+      ]
+    },
+    {
+      "file": "photos/guest-18.jpg",
+      "thumb": "photos/thumbs/guest-18.jpg",
+      "w": 1080,
+      "h": 720,
+      "couples": []
+    },
+    {
+      "file": "photos/olalekan-ihinkalu-05.jpg",
+      "thumb": "photos/thumbs/olalekan-ihinkalu-05.jpg",
+      "w": 720,
+      "h": 1080,
+      "couples": [
+        "olalekan-ihinkalu"
+      ]
+    },
+    {
+      "file": "photos/olalekan-ihinkalu-06.jpg",
+      "thumb": "photos/thumbs/olalekan-ihinkalu-06.jpg",
+      "w": 1080,
+      "h": 720,
+      "couples": [
+        "olalekan-ihinkalu"
+      ]
+    },
+    {
+      "file": "photos/guest-19.jpg",
+      "thumb": "photos/thumbs/guest-19.jpg",
+      "w": 720,
+      "h": 1080,
+      "couples": []
+    },
+    {
+      "file": "photos/olalekan-ihinkalu-07.jpg",
+      "thumb": "photos/thumbs/olalekan-ihinkalu-07.jpg",
+      "w": 720,
+      "h": 1080,
+      "couples": [
+        "olalekan-ihinkalu"
+      ]
+    },
+    {
+      "file": "photos/olalekan-ihinkalu-08.jpg",
+      "thumb": "photos/thumbs/olalekan-ihinkalu-08.jpg",
+      "w": 720,
+      "h": 1080,
+      "couples": [
+        "olalekan-ihinkalu"
+      ]
+    },
+    {
+      "file": "photos/oche-otorkpa-14.jpg",
+      "thumb": "photos/thumbs/oche-otorkpa-14.jpg",
+      "w": 720,
+      "h": 1080,
+      "couples": [
+        "oche-otorkpa"
+      ]
+    },
+    {
+      "file": "photos/olalekan-ihinkalu-09.jpg",
+      "thumb": "photos/thumbs/olalekan-ihinkalu-09.jpg",
+      "w": 720,
+      "h": 1080,
+      "couples": [
+        "olalekan-ihinkalu"
+      ]
+    },
+    {
+      "file": "photos/olalekan-ihinkalu-10.jpg",
+      "thumb": "photos/thumbs/olalekan-ihinkalu-10.jpg",
+      "w": 720,
+      "h": 1080,
+      "couples": [
+        "olalekan-ihinkalu"
+      ]
+    },
+    {
+      "file": "photos/olalekan-ihinkalu-11.jpg",
+      "thumb": "photos/thumbs/olalekan-ihinkalu-11.jpg",
+      "w": 720,
+      "h": 1080,
+      "couples": [
+        "olalekan-ihinkalu"
+      ]
+    },
+    {
+      "file": "photos/olalekan-ihinkalu-12.jpg",
+      "thumb": "photos/thumbs/olalekan-ihinkalu-12.jpg",
+      "w": 720,
+      "h": 1080,
+      "couples": [
+        "olalekan-ihinkalu"
+      ]
+    },
+    {
+      "file": "photos/olalekan-ihinkalu-13.jpg",
+      "thumb": "photos/thumbs/olalekan-ihinkalu-13.jpg",
+      "w": 1080,
+      "h": 720,
+      "couples": [
+        "olalekan-ihinkalu"
+      ]
+    },
+    {
+      "file": "photos/olalekan-ihinkalu-14.jpg",
+      "thumb": "photos/thumbs/olalekan-ihinkalu-14.jpg",
+      "w": 720,
+      "h": 1080,
+      "couples": [
+        "olalekan-ihinkalu"
+      ]
+    },
+    {
+      "file": "photos/guest-20.jpg",
+      "thumb": "photos/thumbs/guest-20.jpg",
+      "w": 1080,
+      "h": 720,
+      "couples": []
+    },
+    {
+      "file": "photos/guest-21.jpg",
+      "thumb": "photos/thumbs/guest-21.jpg",
+      "w": 1080,
+      "h": 720,
+      "couples": []
+    },
+    {
+      "file": "photos/amos-04.jpg",
+      "thumb": "photos/thumbs/amos-04.jpg",
+      "w": 720,
+      "h": 1080,
+      "couples": [
+        "amos"
+      ]
+    },
+    {
+      "file": "photos/amos-05.jpg",
+      "thumb": "photos/thumbs/amos-05.jpg",
+      "w": 720,
+      "h": 1080,
+      "couples": [
+        "amos"
+      ]
+    },
+    {
+      "file": "photos/guest-22.jpg",
+      "thumb": "photos/thumbs/guest-22.jpg",
+      "w": 720,
+      "h": 1080,
+      "couples": []
+    },
+    {
+      "file": "photos/olalekan-ihinkalu-15.jpg",
+      "thumb": "photos/thumbs/olalekan-ihinkalu-15.jpg",
+      "w": 720,
+      "h": 1080,
+      "couples": [
+        "olalekan-ihinkalu"
+      ]
+    },
+    {
+      "file": "photos/guest-23.jpg",
+      "thumb": "photos/thumbs/guest-23.jpg",
+      "w": 720,
+      "h": 1080,
+      "couples": []
+    },
+    {
+      "file": "photos/guest-24.jpg",
+      "thumb": "photos/thumbs/guest-24.jpg",
+      "w": 720,
+      "h": 1080,
+      "couples": []
+    },
+    {
+      "file": "photos/guest-25.jpg",
+      "thumb": "photos/thumbs/guest-25.jpg",
+      "w": 720,
+      "h": 1080,
+      "couples": []
+    },
+    {
+      "file": "photos/babatunde-emmanuel-02.jpg",
+      "thumb": "photos/thumbs/babatunde-emmanuel-02.jpg",
+      "w": 1080,
+      "h": 720,
+      "couples": [
+        "babatunde-emmanuel"
+      ]
+    },
+    {
+      "file": "photos/guest-26.jpg",
+      "thumb": "photos/thumbs/guest-26.jpg",
+      "w": 720,
+      "h": 1080,
+      "couples": []
     }
   ]
 }
