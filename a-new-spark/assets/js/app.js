@@ -37,7 +37,8 @@
     header: $('#siteHeader'),
     progress: $('#pageProgress'),
     embers: $('#heroEmbers'),
-    home: $('#homeView'), couple: $('#coupleView'), notFound: $('#notFoundView'),
+    home: $('#homeView'), all: $('#allView'), couples: $('#couplesView'),
+    couple: $('#coupleView'), notFound: $('#notFoundView'),
     hero: $('#hero'), heroImage: $('#heroImage'),
     gallerySummary: $('#gallerySummary'),
     panel: $('#galleryPanel'), search: $('#coupleSearch'), couplesGrid: $('#couplesGrid'), couplesCount: $('#couplesCount'),
@@ -45,7 +46,6 @@
     coupleTitle: $('#coupleTitle'), coupleMeta: $('#coupleMeta'), coupleGallery: $('#coupleGallery'), coupleNav: $('#coupleNav'),
     coupleCover: $('#coupleCover'), coupleCount: $('#coupleCount'), downloadAll: $('#downloadAll'), downloadAllLabel: $('#downloadAllLabel'),
     nfCode: $('#nfCode'), nfTitle: $('#nfTitle'), nfText: $('#nfText'),
-    quoteCard: $('#quoteCard'), quoteDots: $('#quoteDots'),
     shareWhatsApp: $('#shareWhatsApp'), shareCopy: $('#shareCopy'),
     lightbox: $('#lightbox'), lbCounter: $('#lbCounter'), lbChips: $('#lbChips'), lbDownload: $('#lbDownload'), lbClose: $('#lbClose'),
     lbStage: $('#lbStage'), lbPrev: $('#lbPrev'), lbNext: $('#lbNext'), lbImage: $('#lbImage'), lbCaption: $('#lbCaption'),
@@ -152,11 +152,12 @@
   function parseHash() {
     const raw = location.hash;
     if (!raw || raw === '#' || raw === '#/') return { view: 'home' };
-    if (!raw.startsWith('#/')) return state.route; // in-page anchor (#couples, #all, #evening, #main…) — native scroll
+    if (!raw.startsWith('#/')) return state.route; // in-page anchor (#main…) — native scroll
     const parts = raw.slice(2).split('/').filter(Boolean);
-    // Legacy deep links: #/all and #/couples are now sections of the home page.
-    if (parts.length === 0 || ['all', 'photos', 'gallery'].includes(parts[0])) return { view: 'home', section: 'all' };
-    if (parts[0] === 'couples' && parts.length === 1) return { view: 'home', section: 'couples' };
+    // All Photos and Couples are pages of their own.
+    if (parts.length === 0) return { view: 'home' };
+    if (['all', 'photos', 'gallery'].includes(parts[0])) return { view: 'all' };
+    if (parts[0] === 'couples' && parts.length === 1) return { view: 'couples' };
     if (parts[0] === 'couple' && parts[1]) return { view: 'couple', id: decodeURIComponent(parts.slice(1).join('/')) };
     return { view: 'notfound', path: raw };
   }
@@ -171,22 +172,18 @@
     state.route = next;
     render();
     if (viewChanged) window.scrollTo({ top: 0, behavior: 'auto' });
-    if (next.view === 'home' && next.section) scrollToSection(next.section, viewChanged);
-  }
-
-  function scrollToSection(id, instant) {
-    const el = document.getElementById(id);
-    if (!el) return;
-    // Wait a frame so the grids have been laid out before measuring.
-    requestAnimationFrame(() => el.scrollIntoView({ behavior: instant || state.reduceMotion ? 'auto' : 'smooth', block: 'start' }));
   }
 
   function render() {
     const r = state.route;
     els.home.hidden = r.view !== 'home';
+    els.all.hidden = r.view !== 'all';
+    els.couples.hidden = r.view !== 'couples';
     els.couple.hidden = r.view !== 'couple';
     els.notFound.hidden = r.view !== 'notfound';
     if (r.view === 'home') { renderHome(); document.title = state.defaultTitle; }
+    else if (r.view === 'all') { renderHome(); document.title = 'All photos · A New Spark'; }
+    else if (r.view === 'couples') { renderHome(); document.title = 'The couples · A New Spark'; }
     else if (r.view === 'couple') renderCouple(r.id);
     else renderNotFound(r);
     updateHeader();
@@ -195,8 +192,14 @@
   function updateHeader() {
     const solid = state.route.view !== 'home' || window.scrollY > 24;
     els.header.classList.toggle('is-solid', solid);
-    const home = $('.nav-tab[href="#/"]');
-    if (home) { if (state.route.view === 'home') home.setAttribute('aria-current', 'page'); else home.removeAttribute('aria-current'); }
+    const tabs = { home: '.nav-tab[href="#/"]', all: '.nav-tab[href="#/all"]', couples: '.nav-tab[href="#/couples"]' };
+    Object.entries(tabs).forEach(([view, sel]) => {
+      const el = $(sel);
+      if (!el) return;
+      // a couple page is reached from Couples, so keep that tab lit while browsing a couple
+      const active = state.route.view === view || (view === 'couples' && state.route.view === 'couple');
+      if (active) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
+    });
   }
 
   function setMenu(open) {
@@ -435,17 +438,17 @@
     container.replaceChildren();
     let W = container.clientWidth || container.getBoundingClientRect().width;
     if (!W) {
-      // Not laid out yet (view still hidden, or a background tab): retry on the next frames,
-      // then fall back to the viewport width so the photos always render.
-      const tries = (container.__packTries = (container.__packTries || 0) + 1);
-      if (tries <= 3) {
-        const token = (container.__packToken = (container.__packToken || 0) + 1);
+      // Not laid out yet (view still hidden, or a background tab). Give the browser one
+      // frame to settle, then fall back to the viewport width so photos always render.
+      const token = (container.__packToken = (container.__packToken || 0) + 1);
+      if (!container.__packRetried) {
+        container.__packRetried = true;
         requestAnimationFrame(() => { if (container.__packToken === token) renderJustified(container, photos); });
         return;
       }
       W = Math.max(320, (window.innerWidth || 1200) - 32);
     }
-    container.__packTries = 0;
+    container.__packRetried = false;
     const gap = W >= 1100 ? 16 : W >= 640 ? 14 : 10;
     const targetH = W >= 1100 ? 300 : W >= 640 ? 250 : Math.min(240, Math.round(W * 0.62));
     const ratio = p => (p.w && p.h) ? p.w / p.h : 2 / 3;
@@ -647,32 +650,6 @@
   /* Quotes, share, header                                               */
   /* ------------------------------------------------------------------ */
 
-  function bindQuotes() {
-    const quotes = $$('.quote', els.quoteCard);
-    if (quotes.length < 2) return;
-    let current = 0, timer = null;
-    const dots = quotes.map((_, i) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.setAttribute('aria-label', `Show quote ${i + 1}`);
-      b.addEventListener('click', () => { show(i); restart(); });
-      els.quoteDots.appendChild(b);
-      return b;
-    });
-    function show(i) {
-      current = i;
-      quotes.forEach((q, j) => q.classList.toggle('is-active', j === i));
-      dots.forEach((d, j) => d.setAttribute('aria-selected', j === i ? 'true' : 'false'));
-    }
-    function restart() {
-      if (timer) clearInterval(timer);
-      if (!state.reduceMotion) timer = setInterval(() => show((current + 1) % quotes.length), CONFIG.quotesInterval);
-    }
-    els.quoteCard.addEventListener('pointerenter', () => timer && clearInterval(timer));
-    els.quoteCard.addEventListener('pointerleave', restart);
-    restart();
-  }
-
   function bindShare() {
     const shareUrl = () => location.href;
     els.shareWhatsApp.addEventListener('click', () => {
@@ -718,7 +695,6 @@
       t = setTimeout(() => { state.search = els.search.value; renderCouplesGrid(); }, 120);
     });
     bindLightbox();
-    bindQuotes();
     bindShare();
     initProgress();
     initEmbers();
@@ -727,7 +703,7 @@
     document.documentElement.classList.add('js');
     playHero();
     // The features are marked .reveal in the markup; the other blocks get it here.
-    $$('.section-head, .evening__grid').forEach(el => { el.classList.add('reveal'); observeReveals(el); });
+    $$('.section-head, .features__grid').forEach(el => { el.classList.add('reveal'); observeReveals(el); });
   }
 
   /* ------------------------------------------------------------------ */
@@ -779,7 +755,7 @@
     paint();
   }
 
-  // Pointer-tracked tilt + sheen for couple cards and the evening photo.
+  // Pointer-tracked tilt + sheen for couple cards.
   function initTilt() {
     if (!motionOK() || !window.matchMedia) return;
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
