@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Organiser tools · A New Spark</title>
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <!-- ================= Password gate ================= -->
+  <main class="page" id="gate">
+    <div class="gate card">
+      <svg class="flame" viewBox="0 0 24 32" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 1.5c.9 4.6 4.2 7 6.6 10.4C20.8 14.8 22 17.4 22 20.6 22 26.4 17.5 30.5 12 30.5S2 26.4 2 20.6c0-3.7 1.9-6.4 4-8.8.2 2.3 1.1 4 2.7 4.6C8.4 12.2 9.2 6.4 12 1.5z"/><path class="inner" d="M12.2 17.5c.4 2.1 2 3.1 3 4.7.6 1 .9 2 .9 3.1 0 2.9-1.8 4.9-4.1 4.9s-4.1-2-4.1-4.9c0-1.7.8-3 1.9-4.2.1 1 .5 1.8 1.2 2.1-.3-2 .1-4.2 1.2-5.7z"/><circle class="spark" cx="20.6" cy="4.2" r="1"/><circle class="spark" cx="4.6" cy="6.8" r=".8"/></svg>
+      <p class="eyebrow">Organisers only</p>
+      <h1>A New Spark · Photo sorting</h1>
+      <p class="muted small">Group the event photos by couple using the reference photos you label. Face matching runs entirely inside this browser tab: no photo or face is uploaded to any server.</p>
+      <form id="gateForm" autocomplete="off">
+        <div class="field">
+          <label for="gatePassword">Password</label>
+          <input type="password" id="gatePassword" autocomplete="current-password" required>
+        </div>
+        <p class="error" id="gateError" role="alert"></p>
+        <button class="btn btn--primary" type="submit">Unlock</button>
+      </form>
+      <p class="hint" style="margin-top:16px"><a href="../">← Back to the public gallery</a></p>
+    </div>
+  </main>
+
+  <!-- ================= App ================= -->
+  <div id="app" hidden>
+    <header class="topbar">
+      <div class="inner">
+        <a class="brand" href="../">
+          <svg class="flame" viewBox="0 0 24 32" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 1.5c.9 4.6 4.2 7 6.6 10.4C20.8 14.8 22 17.4 22 20.6 22 26.4 17.5 30.5 12 30.5S2 26.4 2 20.6c0-3.7 1.9-6.4 4-8.8.2 2.3 1.1 4 2.7 4.6C8.4 12.2 9.2 6.4 12 1.5z"/><path class="inner" d="M12.2 17.5c.4 2.1 2 3.1 3 4.7.6 1 .9 2 .9 3.1 0 2.9-1.8 4.9-4.1 4.9s-4.1-2-4.1-4.9c0-1.7.8-3 1.9-4.2.1 1 .5 1.8 1.2 2.1-.3-2 .1-4.2 1.2-5.7z"/><circle class="spark" cx="20.6" cy="4.2" r="1"/><circle class="spark" cx="4.6" cy="6.8" r=".8"/></svg>
+          <span>A New Spark<small>Photo sorting tool · private</small></span>
+        </a>
+        <div class="row">
+          <span class="small" id="saveStatus" aria-live="polite"></span>
+          <a href="../" target="_blank" rel="noopener">View site ↗</a>
+          <button class="btn btn--outline btn--sm" id="resetAll" type="button">Start over</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="page">
+      <nav class="stepper" aria-label="Steps">
+        <button class="step" data-step="1" type="button"><span class="step__num">1</span> Reference photos</button>
+        <button class="step" data-step="2" type="button"><span class="step__num">2</span> Scan &amp; match</button>
+        <button class="step" data-step="3" type="button"><span class="step__num">3</span> Review</button>
+        <button class="step" data-step="4" type="button"><span class="step__num">4</span> Export</button>
+      </nav>
+      <div id="modelStatus" class="privacy" style="margin-bottom:16px"></div>
+
+      <!-- ---------- Step 1 ---------- -->
+      <section id="step1">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card__head">
+              <div><h2>Event photos</h2><p>Choose the photos from the evening (a whole folder is fine). They stay on this device.</p></div>
+            </div>
+            <div class="dropzone" id="dropzone">
+              <p class="muted small">Drag photos here, or</p>
+              <div class="row">
+                <label class="btn btn--outline btn--sm">Choose photos<input type="file" id="eventFiles" accept="image/*" multiple hidden></label>
+                <label class="btn btn--outline btn--sm">Choose a folder<input type="file" id="eventFolder" accept="image/*" webkitdirectory directory multiple hidden></label>
+              </div>
+            </div>
+            <div class="row" style="margin-top:12px">
+              <div class="stat"><b id="eventCount">0</b><span>photos</span></div>
+              <div class="stat"><b id="eventSize">0 MB</b><span>on this device</span></div>
+              <button class="btn btn--danger btn--sm" id="clearEvents" type="button" hidden>Remove all</button>
+            </div>
+            <p class="hint" id="eventHint" style="margin-top:8px">Tip: 100–400 photos works well. Large photos are automatically reduced for the website when you export.</p>
+            <div class="progress" id="thumbProgress" hidden style="margin-top:10px"><div></div></div>
+          </div>
+
+          <div class="card">
+            <div class="card__head">
+              <div><h2>Reference photos</h2><p>For each couple add 1–5 clear photos, then mark which face is the husband and which is the wife. The tool learns each face from these.</p></div>
+              <button class="btn btn--outline btn--sm" id="importJson" type="button">Import photos.json</button>
+              <input type="file" id="importJsonFile" accept="application/json,.json" hidden>
+            </div>
+            <div class="row" style="margin-bottom:12px">
+              <label class="btn btn--gold btn--sm">Add reference photos<input type="file" id="refFiles" accept="image/*" multiple hidden></label>
+              <button class="btn btn--outline btn--sm" id="seedRefs" type="button" hidden>Load the reference photos included with this site</button>
+              <button class="btn btn--outline btn--sm" id="addCouple" type="button">+ Add a couple</button>
+            </div>
+            <p class="hint" id="refHint">Photo file names become the couple names, e.g. “Mr and Mrs Adeyemi.jpg” becomes “Mr &amp; Mrs Adeyemi”. You can rename any couple below.</p>
+            <div id="coupleList" style="margin-top:12px"></div>
+          </div>
+        </div>
+        <div class="row row--between" style="margin-top:20px">
+          <p class="hint" id="step1Hint"></p>
+          <button class="btn btn--primary" id="toStep2" type="button">Continue: scan &amp; match →</button>
+        </div>
+      </section>
+
+      <!-- ---------- Step 2 ---------- -->
+      <section id="step2" hidden>
+        <div class="card">
+          <div class="card__head">
+            <div><h2>Scan the event photos</h2><p>Each photo is checked for faces in this browser and compared with the reference faces you labelled. Nothing is sent anywhere.</p></div>
+          </div>
+          <div class="row" style="gap:24px; align-items: flex-start">
+            <div class="field" style="min-width:240px; flex:1">
+              <label for="threshold">Minimum confidence: <span id="thresholdLabel">60%</span></label>
+              <input type="range" id="threshold" min="30" max="95" step="5" value="60">
+              <p class="hint">A photo is suggested for a couple when a face matches with at least this confidence. Lower = more suggestions and more mistakes. Higher = fewer, safer suggestions. You can change it later without scanning again, and nothing is published until you approve it in the review.</p>
+            </div>
+            <div class="field" style="flex:1">
+              <label for="detector">Face detector</label>
+              <select id="detector">
+                <option value="ssd" selected>Accurate (recommended, a bit slower)</option>
+                <option value="tiny">Fast (finds fewer background faces)</option>
+              </select>
+              <p class="hint">Both run on your device. “Accurate” is better at finding small faces in group photos.</p>
+            </div>
+          </div>
+          <div class="row" style="margin-top:16px">
+            <button class="btn btn--primary" id="startScan" type="button">Start matching</button>
+            <button class="btn btn--outline" id="cancelScan" type="button" hidden>Stop</button>
+            <button class="btn btn--outline" id="reapply" type="button" hidden>Apply threshold again</button>
+            <span class="status" id="scanStatus" aria-live="polite"></span>
+          </div>
+          <div class="progress" style="margin-top:12px"><div id="scanBar"></div></div>
+          <div class="log" id="scanLog" hidden style="margin-top:12px"></div>
+          <div id="scanSummary" class="row" style="margin-top:16px"></div>
+        </div>
+        <div class="row row--between" style="margin-top:20px">
+          <button class="btn btn--outline" data-goto="1" type="button">← Back</button>
+          <button class="btn btn--primary" id="toStep3" type="button">Continue: review →</button>
+        </div>
+      </section>
+
+      <!-- ---------- Step 3 ---------- -->
+      <section id="step3" hidden>
+        <div class="review">
+          <aside class="card review__side">
+            <div class="row row--between" style="margin-bottom:10px">
+              <h3>Couples</h3>
+              <button class="btn btn--outline btn--sm" id="addCouple2" type="button">+ Add</button>
+            </div>
+            <div class="side-list" id="sideList"></div>
+          </aside>
+          <div>
+            <div class="card">
+              <div class="card__head">
+                <div style="flex:1; min-width:220px">
+                  <p class="eyebrow" id="reviewEyebrow">Couple</p>
+                  <input type="text" id="reviewNames" aria-label="Couple name" placeholder="Couple name, e.g. Mr &amp; Mrs Adeyemi">
+                  <p class="status" id="reviewMeta" style="margin-top:6px"></p>
+                </div>
+                <div class="row" id="reviewActions">
+                  <button class="btn btn--outline btn--sm" id="addPhotosBtn" type="button">+ Add photos</button>
+                  <button class="btn btn--outline btn--sm" id="mergeBtn" type="button">Merge into…</button>
+                  <button class="btn btn--danger btn--sm" id="deleteCoupleBtn" type="button">Delete couple</button>
+                </div>
+              </div>
+              <div class="bulkbar" id="bulkbar" hidden>
+                <span class="small"><b id="selCount">0</b> selected</span>
+                <select id="assignSelect" aria-label="Assign to couple"></select>
+                <button class="btn btn--primary btn--sm" id="assignBtn" type="button">Assign</button>
+                <button class="btn btn--danger btn--sm" id="removeSelBtn" type="button">Remove</button>
+                <button class="btn btn--outline btn--sm" id="clearSelBtn" type="button">Clear</button>
+              </div>
+              <div id="reviewGrid"></div>
+            </div>
+            <div class="row row--between" style="margin-top:20px; align-items:flex-start">
+              <label class="row" style="gap:10px; cursor:pointer; max-width:520px">
+                <input type="checkbox" id="approveBox">
+                <span>I have checked the matches above. They are ready to publish.</span>
+              </label>
+              <div class="row">
+                <button class="btn btn--outline" data-goto="2" type="button">← Back</button>
+                <button class="btn btn--primary" id="toStep4" type="button" disabled>Approve &amp; export →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- Step 4 ---------- -->
+      <section id="step4" hidden>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card__head">
+              <div><h2>Export &amp; publish</h2><p>Download the two files below, then publish them with the site using the steps on the right.</p></div>
+            </div>
+            <table class="summary-table">
+              <thead><tr><th>Couple</th><th>Photos</th></tr></thead>
+              <tbody id="exportTable"></tbody>
+            </table>
+            <p class="status" id="exportSummary" style="margin-top:10px"></p>
+            <div class="row" style="margin-top:16px">
+              <button class="btn btn--gold" id="downloadJson" type="button">Download photos.json</button>
+              <button class="btn btn--primary" id="downloadPack" type="button">Download photo pack (.zip)</button>
+            </div>
+            <div class="progress" id="packProgress" hidden style="margin-top:12px"><div></div></div>
+            <p class="status" id="packStatus" style="margin-top:6px"></p>
+            <div class="privacy" style="margin-top:16px"><strong>Privacy:</strong> photos.json contains only the couple names and which photos belong to each couple. No face data, scores or embeddings are saved or published, and the public site has no face detection.</div>
+          </div>
+          <div class="card">
+            <div class="card__head">
+              <div><h2>Publishing steps</h2><p>In plain language. The same steps are in README.md.</p></div>
+            </div>
+            <ol class="checklist">
+              <li>Download <code>photos.json</code> and the <strong>photo pack</strong> on the left.</li>
+              <li>Open the <code>a-new-spark</code> folder on your computer and replace the old <code>photos.json</code> with the new one.</li>
+              <li>Open the photo pack (.zip) and copy its <code>photos</code> folder into <code>a-new-spark</code>, replacing the old one. Keep the <code>thumbs</code> folder inside it.</li>
+              <li>Go to <a href="https://app.netlify.com/drop" target="_blank" rel="noopener">Netlify Drop</a> and drag the whole <code>a-new-spark</code> folder onto the page. Wait for “Published”.</li>
+              <li>Open the link on your phone, check the gallery, then share it on WhatsApp.</li>
+            </ol>
+            <p class="hint" style="margin-top:10px">To add more photos later: come back here, click “Import photos.json”, add the new photos, run the matching again and repeat these steps.</p>
+            <div class="row" style="margin-top:16px"><button class="btn btn--outline" data-goto="3" type="button">← Back to review</button></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ================= Dialogs ================= -->
+  <dialog id="pickerDialog" aria-labelledby="pickerTitle">
+    <div class="dialog__head"><h3 id="pickerTitle">Add photos</h3><button class="btn btn--outline btn--sm" data-close type="button">Close</button></div>
+    <div class="dialog__body">
+      <input type="search" id="pickerSearch" placeholder="Filter by file name…" aria-label="Filter by file name">
+      <p class="hint" id="pickerHint" style="margin-top:8px"></p>
+      <div class="photo-grid" id="pickerGrid" style="margin-top:10px"></div>
+    </div>
+    <div class="dialog__foot"><span class="small muted" id="pickerCount">0 selected</span><button class="btn btn--primary" id="pickerAdd" type="button">Add selected</button></div>
+  </dialog>
+
+  <dialog id="mergeDialog" aria-labelledby="mergeTitle">
+    <div class="dialog__head"><h3 id="mergeTitle">Merge couple</h3><button class="btn btn--outline btn--sm" data-close type="button">Close</button></div>
+    <div class="dialog__body">
+      <p class="hint" id="mergeText"></p>
+      <div class="field" style="margin-top:10px"><label for="mergeTarget">Merge into</label><select id="mergeTarget"></select></div>
+    </div>
+    <div class="dialog__foot"><button class="btn btn--primary" id="mergeConfirm" type="button">Merge</button></div>
+  </dialog>
+
+  <dialog id="faceDialog" aria-labelledby="faceDialogTitle">
+    <div class="dialog__head"><h3 id="faceDialogTitle">Mark faces</h3><button class="btn btn--outline btn--sm" data-close type="button">Close</button></div>
+    <div class="dialog__body">
+      <p class="hint" id="faceDialogHint"></p>
+      <div class="faces" id="faceDialogFaces" style="margin-top:10px"></div>
+    </div>
+    <div class="dialog__foot"><button class="btn btn--primary" id="faceDialogSave" type="button">Save</button></div>
+  </dialog>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="vendor/jszip.min.js" defer></script>
+  <script src="vendor/face-api.js" defer></script>
+  <script src="config.js" defer></script>
+  <script src="admin.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "a-new-spark-tools",
+  "private": true,
+  "type": "module",
+  "description": "Optional helpers for the A New Spark photo gallery (not needed for normal use).",
+  "scripts": {
+    "prepare": "node prepare-photos.mjs"
+  },
+  "dependencies": {
+    "sharp": "^0.33.5"
+  }
+}
